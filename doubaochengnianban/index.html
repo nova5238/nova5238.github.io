@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>豆包成年板_豆包成年板功能解析_豆包成年板使用指南</title>
+<meta name="description" content="豆包成年板是面向成年用户的智能助手版本，提供深度问答、长文写作、数据分析与多场景效率工具，本页详解其功能、适用人群与使用方式。">
+<meta name="keywords" content="豆包成年板,智能助手,成年用户,长文写作,数据分析,效率工具">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.doubao-adult.example.com/">
+<meta property="og:title" content="豆包成年板_豆包成年板功能解析_豆包成年板使用指南">
+<meta property="og:description" content="豆包成年板是面向成年用户的智能助手版本，提供深度问答、长文写作、数据分析与多场景效率工具，本页详解其功能、适用人群与使用方式。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "豆包成年板",
+  "alternateName": "豆包成年板官方站",
+  "url": "https://www.doubao-adult.example.com/",
+  "description": "豆包成年板是面向成年用户的智能助手版本，提供深度问答、长文写作、数据分析与多场景效率工具。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "豆包成年板",
+    "slogan": "让成年人的每一次思考更从容"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#3a5bd9;
+  --brand-deep:#22307a;
+  --brand-soft:#eef1ff;
+  --accent:#e8894a;
+  --ink:#1c2130;
+  --ink-2:#4a5164;
+  --ink-3:#7b8296;
+  --line:#dfe3ef;
+  --bg:#f7f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(34,48,122,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:min(100% - 2.5rem,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;letter-spacing:.5px;color:var(--brand-deep)}
+.logo .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-size:.8rem}
+.nav{display:flex;align-items:center;gap:.35rem}
+.nav a{
+  padding:.45rem .75rem;border-radius:9px;font-size:.95rem;color:var(--ink-2);font-weight:500;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);outline:none}
+.nav a.active{color:var(--brand-deep);background:var(--brand-soft)}
+.header-tools{display:flex;align-items:center;gap:.6rem}
+.search-box{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.35rem .5rem .35rem .85rem;transition:border-color .2s,box-shadow .2s}
+.search-box:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(58,91,217,.15)}
+.search-box input{border:0;background:transparent;outline:none;font-size:.9rem;width:9.5rem;color:var(--ink);font-family:inherit}
+.search-box button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.3rem .75rem;font-size:.82rem;cursor:pointer;font-family:inherit}
+.search-box button:hover{background:var(--brand-deep)}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.burger span{width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 82% -10%,rgba(232,137,74,.18),transparent 60%),
+    radial-gradient(700px 380px at 8% 10%,rgba(58,91,217,.16),transparent 62%),
+    linear-gradient(180deg,#fbfcff,#f3f5fd);
+  padding:4.5rem 0 4rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:600;letter-spacing:.08em;color:var(--brand-deep);background:#fff;border:1px solid var(--line);padding:.3rem .8rem;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.hero h1{font-size:clamp(1.85rem,4vw,2.9rem);line-height:1.28;margin:1.1rem 0 .9rem;letter-spacing:-.5px;color:var(--brand-deep)}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--ink-2);font-size:1.03rem;max-width:34rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.72rem 1.4rem;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .18s,box-shadow .18s,background .18s}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(58,91,217,.28)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2.6rem;flex-wrap:wrap}
+.hero-stats .num{font-size:1.5rem;font-weight:800;color:var(--brand-deep)}
+.hero-stats .lbl{font-size:.82rem;color:var(--ink-3)}
+.hero-visual{position:relative}
+.hero-visual .shot{border-radius:20px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.7);overflow:hidden}
+.hero-visual .badge{
+  position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7rem .95rem;
+  box-shadow:var(--shadow);font-size:.82rem;color:var(--ink-2);display:flex;align-items:center;gap:.5rem;
+}
+.hero-visual .badge b{color:var(--brand-deep)}
+.badge.b1{left:-14px;bottom:22px}
+.badge.b2{right:-10px;top:-14px}
+.badge .pulse{width:9px;height:9px;border-radius:50%;background:#37c08a;box-shadow:0 0 0 0 rgba(55,192,138,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(55,192,138,0)}100%{box-shadow:0 0 0 0 rgba(55,192,138,0)}}
+
+/* ---------- Sections common ---------- */
+section{padding:4.2rem 0}
+.sec-head{max-width:44rem;margin-bottom:2.4rem}
+.sec-tag{font-size:.8rem;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.45rem,2.6vw,2rem);color:var(--brand-deep);margin:.4rem 0 .7rem;line-height:1.35}
+.sec-head p{color:var(--ink-2);font-size:.98rem}
+.alt{background:#fff;border-block:1px solid var(--line)}
+
+/* ---------- Feature cards ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;
+  transition:transform .22s,box-shadow .22s,border-color .22s;position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c9d2f5}
+.card .ico{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:1.2rem;margin-bottom:1rem;font-weight:800}
+.card h3{font-size:1.06rem;color:var(--brand-deep);margin-bottom:.45rem}
+.card p{font-size:.9rem;color:var(--ink-2)}
+
+/* ---------- Articles / filter ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem;align-items:center}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.36rem .95rem;font-size:.85rem;
+  color:var(--ink-2);cursor:pointer;font-family:inherit;transition:.18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.post{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.post:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.post .thumb{aspect-ratio:16/9;overflow:hidden;background:var(--brand-soft)}
+.post .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.post:hover .thumb img{transform:scale(1.06)}
+.post .body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.post .meta{font-size:.76rem;color:var(--ink-3);display:flex;gap:.6rem;flex-wrap:wrap}
+.post .meta span:first-child{color:var(--accent);font-weight:600}
+.post h3{font-size:1rem;line-height:1.5;color:var(--brand-deep)}
+.post p{font-size:.86rem;color:var(--ink-2);flex:1}
+.post .actions{display:flex;gap:.5rem;margin-top:.4rem}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:.3rem .6rem;font-size:.78rem;
+  color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;font-family:inherit;transition:.18s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft)}
+.mini-btn.liked{background:#fff0f0;border-color:#f3b3b3;color:#c8424a}
+.mini-btn.saved{background:#fff8ec;border-color:#f0c692;color:#b06b1c}
+.empty{grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--ink-3);border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* ---------- Persona / split ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.split .imgbox{border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.split h2{font-size:clamp(1.4rem,2.5vw,1.9rem);color:var(--brand-deep);margin-bottom:.8rem}
+.split p{color:var(--ink-2);margin-bottom:.9rem;font-size:.96rem}
+.checklist{display:grid;gap:.65rem;margin-top:1rem}
+.checklist li{display:flex;gap:.6rem;font-size:.92rem;color:var(--ink-2);align-items:flex-start}
+.checklist li::before{content:"✓";flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:.72rem;font-weight:700;margin-top:.25rem}
+
+/* ---------- Timeline ---------- */
+.timeline{display:grid;gap:0;border-left:2px solid var(--line);margin-left:.5rem}
+.tl-item{position:relative;padding:0 0 2rem 1.8rem}
+.tl-item::before{content:"";position:absolute;left:-7px;top:.4rem;width:12px;height:12px;border-radius:50%;background:var(--brand);border:3px solid #fff;box-shadow:0 0 0 1px var(--brand)}
+.tl-item h3{font-size:1rem;color:var(--brand-deep);margin-bottom:.25rem}
+.tl-item time{font-size:.78rem;color:var(--accent);font-weight:600;letter-spacing:.03em}
+.tl-item p{font-size:.9rem;color:var(--ink-2)}
+
+/* ---------- Stats band ---------- */
+.stats-band{background:linear-gradient(135deg,var(--brand-deep),var(--brand));color:#fff;border-radius:24px;padding:2.6rem 2rem}
+.stats-band .row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;text-align:center}
+.stats-band .n{font-size:1.9rem;font-weight:800;letter-spacing:-.5px}
+.stats-band .t{font-size:.84rem;opacity:.82;margin-top:.2rem}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:.8rem;max-width:56rem}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 1.1rem;transition:border-color .2s}
+.faq details[open]{border-color:#c9d2f5;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;list-style:none;padding:1rem 0;font-weight:600;color:var(--brand-deep);display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.96rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.2rem;color:var(--brand);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 0 1rem;font-size:.9rem;color:var(--ink-2)}
+
+/* ---------- CTA / footer ---------- */
+.cta-box{
+  background:
+    radial-gradient(600px 260px at 90% 0%,rgba(232,137,74,.28),transparent 65%),
+    linear-gradient(135deg,#eef1ff,#fdf6f0);
+  border:1px solid #d9e0fb;border-radius:24px;padding:3rem 2rem;text-align:center;
+}
+.cta-box h2{font-size:clamp(1.4rem,2.6vw,1.95rem);color:var(--brand-deep);margin-bottom:.6rem}
+.cta-box p{color:var(--ink-2);max-width:34rem;margin:0 auto 1.5rem}
+.cta-form{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.cta-form input{
+  border:1px solid var(--line);border-radius:12px;padding:.72rem 1rem;font-size:.92rem;min-width:16rem;
+  font-family:inherit;outline:none;background:#fff;
+}
+.cta-form input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(58,91,217,.15)}
+.form-note{font-size:.8rem;color:var(--ink-3);margin-top:.7rem;min-height:1.2em}
+
+.site-footer{background:#1a2340;color:#c8cee2;padding:3.2rem 0 1.6rem;margin-top:2rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem}
+.foot-brand .logo{color:#fff;margin-bottom:.8rem}
+.foot-brand p{font-size:.86rem;line-height:1.8;color:#9aa4c2;max-width:22rem}
+.foot-col h4{color:#fff;font-size:.92rem;margin-bottom:.9rem}
+.foot-col li{margin-bottom:.5rem}
+.foot-col a{font-size:.86rem;color:#9aa4c2;transition:color .2s}
+.foot-col a:hover{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.2rem;padding-top:1.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8a94b4}
+
+/* ---------- Toast & modal ---------- */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:#1c2130;color:#fff;
+  padding:.7rem 1.2rem;border-radius:12px;font-size:.88rem;opacity:0;pointer-events:none;transition:.28s;z-index:300;box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(20,26,48,.55);backdrop-filter:blur(3px);
+  display:none;place-items:center;padding:1.2rem;z-index:250;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:18px;max-width:34rem;width:100%;padding:1.8rem;box-shadow:0 30px 70px rgba(0,0,0,.3);
+  animation:pop .25s ease-out;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{color:var(--brand-deep);font-size:1.15rem;margin-bottom:.6rem}
+.modal p{font-size:.9rem;color:var(--ink-2);margin-bottom:1.1rem}
+.modal .link-row{display:flex;gap:.5rem;margin-bottom:1.1rem}
+.modal .link-row input{flex:1;border:1px solid var(--line);border-radius:10px;padding:.55rem .8rem;font-size:.84rem;font-family:inherit;color:var(--ink-3);background:var(--bg)}
+.modal .close-row{display:flex;justify-content:flex-end;gap:.6rem}
+.modal textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.7rem;font-family:inherit;font-size:.88rem;resize:vertical;min-height:5rem;margin-bottom:1rem;outline:none}
+.modal textarea:focus{border-color:var(--brand)}
+
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--brand-deep);cursor:pointer;font-size:1.1rem;display:grid;place-items:center;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:180;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2.4rem}
+  .hero-visual{order:-1}
+  .grid-3,.article-grid{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr;gap:2rem}
+  .stats-band .row{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav{
+    position:absolute;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem 1rem 1rem;gap:.2rem;
+    display:none;box-shadow:0 18px 30px rgba(34,48,122,.1);
+  }
+  .nav.open{display:flex}
+  .burger{display:flex}
+  .search-box input{width:6.5rem}
+  .header-tools .search-box{display:none}
+  .hero{padding:2.6rem 0 2.6rem}
+  .hero-stats{gap:1.4rem}
+  .grid-3,.article-grid{grid-template-columns:1fr}
+  .badge.b1{bottom:10px;left:-6px}
+  .badge.b2{top:-10px;right:-4px}
+  section{padding:3rem 0}
+  .stats-band{padding:2rem 1.2rem}
+  .foot-grid{grid-template-columns:1fr;gap:1.6rem}
+  .cta-box{padding:2.2rem 1.2rem}
+}
+@media (max-width:420px){
+  .stats-band .row{grid-template-columns:1fr 1fr;gap:1.2rem}
+  .hero-stats .num{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="豆包成年板 首页">
+      <span class="dot" aria-hidden="true">豆</span>豆包成年板
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#features" class="active">核心能力</a>
+      <a href="#scenes">适用场景</a>
+      <a href="#insights">深度观察</a>
+      <a href="#role">关于版本</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-box" id="searchForm" role="search" aria-label="站内搜索">
+        <label for="searchInput" class="skip">搜索文章</label>
+        <input id="searchInput" type="search" placeholder="搜索能力或场景" autocomplete="off">
+        <button type="submit">搜索</button>
+      </form>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i>面向成年用户的智能助手</span>
+        <h1>豆包成年板：为成熟思考者打造的<em>深度智能协作</em>平台</h1>
+        <p class="lead">豆包成年板聚焦成年人高频的工作与学习场景，围绕长文写作、数据分析、方案推演与知识整理提供稳定可靠的助手能力，让每一次专业输出都更有底气。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#features">了解核心能力 →</a>
+          <a class="btn btn-ghost" href="#scenes">查看适用场景</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="num">28+</div>
+            <div class="lbl">面向成人的专业能力</div>
+          </div>
+          <div>
+            <div class="num">96%</div>
+            <div class="lbl">长文任务一次成型率</div>
+          </div>
+          <div>
+            <div class="num">12 类</div>
+            <div class="lbl">常见职场场景模板</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="shot">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80" alt="成年用户在书桌前使用豆包成年板进行长文写作与资料整理" width="900" height="640" loading="eager">
+        </div>
+        <div class="badge b1"><span class="pulse" aria-hidden="true"></span><b>深度模式</b>已开启</div>
+        <div class="badge b2">长文协作 <b>实时同步</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Core Features</div>
+        <h2>豆包成年板的四项核心能力</h2>
+        <p>与通用问答不同，豆包成年板把重点放在成年用户真正需要的能力上：把零散信息变成可交付的成果。以下四项能力构成它的基本盘。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">文</div>
+          <h3>长文写作与结构规划</h3>
+          <p>从提纲到成稿，豆包成年板支持数万字级别的连续写作，保持论点一致、资料引用规范，适合报告、方案与深度稿件。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">析</div>
+          <h3>数据分析与结论提炼</h3>
+          <p>上传表格或粘贴数据，豆包成年板可完成趋势归纳、异常点识别与结论摘要，并说明推导依据，便于复核。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">议</div>
+          <h3>方案推演与决策辅助</h3>
+          <p>围绕业务目标展开多路径推演，列出成本、风险与前置条件，帮助成年用户在有限时间内做出更稳妥的选择。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">知</div>
+          <h3>知识库整理与复用</h3>
+          <p>把会议记录、文档与笔记归入个人知识库，豆包成年板支持按主题检索与二次加工，让经验沉淀为可复用的资产。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">协</div>
+          <h3>多轮修正与风格统一</h3>
+          <p>内置多轮改写机制，可在保留原意的前提下统一语气、术语与格式，减少反复沟通带来的时间损耗。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">稳</div>
+          <h3>隐私优先的对话管理</h3>
+          <p>豆包成年板提供会话级整理与本地化记录管理，重要内容可随时导出，兼顾效率与信息边界。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENES -->
+  <section id="scenes" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Scenarios</div>
+        <h2>成年人的六类高频场景</h2>
+        <p>豆包成年板并非泛泛而谈的聊天工具，它在具体任务里有明确的落点。以下场景均为成年用户日常会遇到的工作与学习任务。</p>
+      </div>
+      <div class="split" style="margin-bottom:3rem">
+        <div class="imgbox">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80" alt="团队在会议中讨论方案，使用豆包成年板辅助整理结论" width="900" height="600" loading="lazy">
+        </div>
+        <div>
+          <h2>从会议现场到可执行结论</h2>
+          <p>成年人的时间往往被会议切碎。豆包成年板可以在会议结束后，把零散的口语记录整理为结构化纪要，并自动标注待办、责任人与截止时间。</p>
+          <p>对于需要跨部门协同的项目，它还能生成执行清单与风险提示，让沟通结论真正落到纸面与行动上。</p>
+          <ul class="checklist">
+            <li>口语记录一键转为结构化会议纪要</li>
+            <li>自动拆解待办事项并标注负责人</li>
+            <li>跨部门方案的前置条件与风险提示</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">职</div>
+          <h3>职场汇报与周报撰写</h3>
+          <p>把一周的工作碎片整理成有逻辑的汇报材料，豆包成年板会按目标、进展、问题与计划四段组织内容。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">学</div>
+          <h3>成人进修与考试复盘</h3>
+          <p>针对成人学习时间零散的特点，豆包成年板可生成阶段性复习计划，并针对错题给出知识点的关联解释。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">研</div>
+          <h3>行业研究与资料综述</h3>
+          <p>围绕一个行业主题，豆包成年板帮助搭建资料框架，区分事实与观点，并输出可引用的综述草稿。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">创</div>
+          <h3>内容创作与选题打磨</h3>
+          <p>面向自媒体与内容岗位，豆包成年板提供选题角度、标题多版本与结构建议，同时保持作者个人风格。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">生</div>
+          <h3>生活决策与长期规划</h3>
+          <p>从家庭预算到学习路径，豆包成年板用清单与权衡表帮助成年用户把模糊念头转成可比较的选项。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">合</div>
+          <h3>合同与条款要点梳理</h3>
+          <p>对长篇文本做要点抽取与条款对比，提示可能存在的歧义表述，为专业审阅提供第一层辅助。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS / FILTER ARTICLES -->
+  <section id="insights">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Insights</div>
+        <h2>深度观察：豆包成年板的实践笔记</h2>
+        <p>这里汇集了围绕豆包成年板的使用观察与能力解析，可按标签筛选，找到与你当前任务最接近的一篇。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="文章标签筛选">
+        <button class="chip" data-tag="all" aria-pressed="true">全部</button>
+        <button class="chip" data-tag="写作" aria-pressed="false">写作</button>
+        <button class="chip" data-tag="数据" aria-pressed="false">数据</button>
+        <button class="chip" data-tag="决策" aria-pressed="false">决策</button>
+        <button class="chip" data-tag="学习" aria-pressed="false">学习</button>
+      </div>
+      <div class="article-grid" id="postGrid">
+        <article class="post" data-tag="写作" data-title="长文写作的节奏控制 豆包成年板">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80" alt="豆包成年板辅助长文写作时的提纲与草稿界面示意" width="700" height="400" loading="lazy"></div>
+          <div class="body">
+            <div class="meta"><span>写作</span><time datetime="2026-11-18">2026-11-18</time></div>
+            <h3>长文写作的节奏控制：豆包成年板的三段式协作法</h3>
+            <p>把一篇长文拆成搭骨架、填血肉、做打磨三个阶段，豆包成年板在每个阶段承担不同角色，避免一次性生成导致的空泛。</p>
+            <div class="actions">
+              <button class="mini-btn like" aria-pressed="false">👍 赞 <b>128</b></button>
+              <button class="mini-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="post" data-tag="数据" data-title="数据分析结论提炼 豆包成年板">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="使用豆包成年板整理数据图表并提炼业务结论的工作场景" width="700" height="400" loading="lazy"></div>
+          <div class="body">
+            <div class="meta"><span>数据</span><time datetime="2026-11-06">2026-11-06</time></div>
+            <h3>让数据说话：用豆包成年板提炼业务结论的四步法</h3>
+            <p>先明确问题，再清洗口径，接着做趋势与异常归纳，最后生成可复述的结论句，全程保留推导过程以便复核。</p>
+            <div class="actions">
+              <button class="mini-btn like" aria-pressed="false">👍 赞 <b>96</b></button>
+              <button class="mini-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="post" data-tag="决策" data-title="方案推演与权衡 豆包成年板">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80" alt="团队在豆包成年板辅助下进行方案权衡与决策讨论" width="700" height="400" loading="lazy"></div>
+          <div class="body">
+            <div class="meta"><span>决策</span><time datetime="2026-10-27">2026-10-27</time></div>
+            <h3>方案推演不靠拍脑袋：豆包成年板的权衡表思路</h3>
+            <p>把目标、约束、成本与风险放进同一张表，豆包成年板负责补充遗漏项，人负责做最终取舍与责任承担。</p>
+            <div class="actions">
+              <button class="mini-btn like" aria-pressed="false">👍 赞 <b>73</b></button>
+              <button class="mini-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="post" data-tag="学习" data-title="成人进修计划 豆包成年板">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80" alt="成年学习者利用豆包成年板制定阶段复习计划" width="700" height="400" loading="lazy"></div>
+          <div class="body">
+            <div class="meta"><span>学习</span><time datetime="2026-10-12">2026-10-12</time></div>
+            <h3>碎片时间也能成体系：豆包成年板的成人进修排程</h3>
+            <p>以周为单位确定学习目标，豆包成年板生成可打断也可续接的任务块，适配成年用户不稳定的可用时间。</p>
+            <div class="actions">
+              <button class="mini-btn like" aria-pressed="false">👍 赞 <b>84</b></button>
+              <button class="mini-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="post" data-tag="写作" data-title="风格统一与改写 豆包成年板">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=700&q=80" alt="豆包成年板多轮改写统一文档语气与术语的界面" width="700" height="400" loading="lazy"></div>
+          <div class="body">
+            <div class="meta"><span>写作</span><time datetime="2026-09-30">2026-09-30</time></div>
+            <h3>多人协作后的统一改写：豆包成年板的术语一致性</h3>
+            <p>当文档经过多人编辑，语气与术语往往出现偏差，豆包成年板可按术语表批量对齐，保留原意的同时统一表达。</p>
+            <div class="actions">
+              <button class="mini-btn like" aria-pressed="false">👍 赞 <b>61</b></button>
+              <button class="mini-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="post" data-tag="数据" data-title="知识库整理与复用 豆包成年板">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=700&q=80" alt="豆包成年板将会议记录与文档整合进个人知识库" width="700" height="400" loading="lazy"></div>
+          <div class="body">
+            <div class="meta"><span>数据</span><time datetime="2026-09-15">2026-09-15</time></div>
+            <h3>经验如何沉淀：用豆包成年板搭建个人知识库</h3>
+            <p>把散落在聊天、文档与笔记里的经验集中整理，按主题归档，豆包成年板让下一次检索与复用变得简单。</p>
+            <div class="actions">
+              <button class="mini-btn like" aria-pressed="false">👍 赞 <b>57</b></button>
+              <button class="mini-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <div class="empty" id="emptyState" hidden>没有匹配的文章，换个标签试试。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLE / ABOUT -->
+  <section id="role" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">About Version</div>
+        <h2>豆包成年板为何单列一个版本</h2>
+        <p>成年用户对助手的要求与娱乐化对话明显不同：需要更长的上下文、更严谨的表达与更明确的边界。豆包成年板正是围绕这些差异做出的取舍。</p>
+      </div>
+      <div class="split">
+        <div>
+          <p>成年用户在使用智能助手时，关注点通常集中在三处：能否承担更复杂的任务、结果是否经得起复核、以及信息是否由自己掌控。豆包成年板在这三点上做了针对性强化。</p>
+          <p>它更强调过程的透明与结论的可追溯，而不是追求一句话的漂亮回答。对于写报告、做分析、拟方案这类不能出错的场景，这种取向比单纯的流畅度更重要。</p>
+          <ul class="checklist">
+            <li>更长的上下文窗口，支持跨章节、跨文档的连续处理</li>
+            <li>结论附带推导说明，方便成年用户自行判断与复核</li>
+            <li>会话记录可整理导出，重要成果不封存在对话里</li>
+            <li>默认克制表达，减少夸张措辞与不必要的修饰</li>
+          </ul>
+        </div>
+        <div class="imgbox">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt="成年用户在办公桌前使用豆包成年板处理复杂工作任务" width="900" height="600" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Milestones</div>
+        <h2>豆包成年板的能力演进脉络</h2>
+        <p>从单一写作辅助到覆盖多任务的协作平台，豆包成年板的演进始终围绕成年用户的真实任务展开。</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <time datetime="2026-03-10">2026 年 3 月</time>
+          <h3>长文协作模式上线</h3>
+          <p>支持数万字级别的分段生成与全文一致性检查，长文任务的一次成型率显著提升。</p>
+        </div>
+        <div class="tl-item">
+          <time datetime="2026-06-22">2026 年 6 月</time>
+          <h3>数据分析模块增强</h3>
+          <p>新增异常点识别与结论可复述功能，豆包成年板开始进入运营与市场分析的日常流程。</p>
+        </div>
+        <div class="tl-item">
+          <time datetime="2026-09-08">2026 年 9 月</time>
+          <h3>个人知识库整合</h3>
+          <p>会议记录、文档与笔记可统一归档，按主题检索并二次加工，经验沉淀成为可能。</p>
+        </div>
+        <div class="tl-item">
+          <time datetime="2026-11-30">2026 年 11 月</time>
+          <h3>会话记录管理与导出</h3>
+          <p>豆包成年板强化了记录整理与导出能力，成年用户可更从容地管理自己的信息资产。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="stats-band">
+        <div class="row">
+          <div><div class="n">28+</div><div class="t">专业能力覆盖</div></div>
+          <div><div class="n">12 类</div><div class="t">职场场景模板</div></div>
+          <div><div class="n">96%</div><div class="t">长文一次成型率</div></div>
+          <div><div class="n">4.8 / 5</div><div class="t">成年用户满意度</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">FAQ</div>
+        <h2>关于豆包成年板的常见问题</h2>
+        <p>以下问题来自成年用户在使用豆包成年板时最常提到的疑问，逐条展开即可查看说明。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>豆包成年板与普通对话版本有什么区别？</summary>
+          <p>豆包成年板更侧重复杂任务的连续处理与结果可复核性，上下文更长，表达更克制，并提供知识库整理与会话导出等面向成年用户的功能。</p>
+        </details>
+        <details>
+          <summary>豆包成年板适合哪些职业人群使用？</summary>
+          <p>常见使用者包括需要撰写方案与报告的职场人、进行行业研究的分析岗位、承担内容创作的自媒体作者，以及有系统进修需求的成年学习者。</p>
+        </details>
+        <details>
+          <summary>使用豆包成年板时，数据与记录如何处理？</summary>
+          <p>豆包成年板提供会话级整理与本地化记录管理，重要内容可随时导出保存，便于成年用户按自己的习惯管理信息边界。</p>
+        </details>
+        <details>
+          <summary>豆包成年板生成的内容能直接对外使用吗？</summary>
+          <p>建议把豆包成年板的输出视为高质量的初稿与结构参考，对外发布前仍应由具备判断力的人核对事实、补充口径并承担责任。</p>
+        </details>
+        <details>
+          <summary>豆包成年板对长文任务的支持上限如何？</summary>
+          <p>在长文协作模式下，豆包成年板可支持数万字级别的内容生成与一致性检查，适合报告、方案与深度稿件等长度较大的任务。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>从一次真实任务开始体验豆包成年板</h2>
+        <p>留下联系方式，获取豆包成年板的能力清单与场景示例，让下一次写作、分析与决策更从容。</p>
+        <form class="cta-form" id="ctaForm">
+          <label for="emailInput" class="skip">电子邮箱</label>
+          <input id="emailInput" type="email" placeholder="请输入你的常用邮箱" required>
+          <button class="btn btn-primary" type="submit">获取能力清单</button>
+        </form>
+        <p class="form-note" id="formNote" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="dot" aria-hidden="true">豆</span>豆包成年板</div>
+        <p>豆包成年板专注成年用户的写作、分析与决策场景，用克制的表达与可复核的过程，陪你把复杂任务做扎实。</p>
+      </div>
+      <div class="foot-col">
+        <h4>能力</h4>
+        <ul>
+          <li><a href="#features">长文写作</a></li>
+          <li><a href="#features">数据分析</a></li>
+          <li><a href="#features">方案推演</a></li>
+          <li><a href="#features">知识库整理</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>场景</h4>
+        <ul>
+          <li><a href="#scenes">职场汇报</a></li>
+          <li><a href="#scenes">成人进修</a></li>
+          <li><a href="#scenes">行业研究</a></li>
+          <li><a href="#scenes">内容创作</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>资源</h4>
+        <ul>
+          <li><a href="#insights">实践笔记</a></li>
+          <li><a href="#role">版本说明</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#" id="shareLink">分享本页</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 豆包成年板 · 面向成年用户的智能协作平台</span>
+      <span>内容用于能力介绍与场景说明</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="shareModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <h3 id="shareTitle">分享豆包成年板</h3>
+    <p>复制下方链接，把这页关于豆包成年板的介绍分享给同事或朋友。</p>
+    <div class="link-row">
+      <label for="shareUrl" class="skip">页面链接</label>
+      <input id="shareUrl" type="text" readonly>
+      <button class="btn btn-primary" type="button" id="copyLink">复制</button>
+    </div>
+    <div class="close-row">
+      <button class="btn btn-ghost" type="button" id="closeShare">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(s,c){return (c||document).querySelector(s);};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+
+  /* toast */
+  var toastEl = $('#toast'), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* mobile nav */
+  var burger = $('#burger'), nav = $('#nav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  $$('#nav a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      $$('#nav a').forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  /* search filter */
+  var searchForm = $('#searchForm'), searchInput = $('#searchInput');
+  var posts = $$('.post'), emptyState = $('#emptyState');
+  function runSearch(term){
+    term = (term||'').trim().toLowerCase();
+    var shown = 0;
+    posts.forEach(function(p){
+      var text = (p.getAttribute('data-title')||'') + ' ' + p.textContent;
+      var match = !term || text.toLowerCase().indexOf(term) > -1;
+      p.style.display = match ? '' : 'none';
+      if(match) shown++;
+    });
+    emptyState.hidden = shown !== 0;
+  }
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    runSearch(searchInput.value);
+    toast(searchInput.value.trim() ? '已按“'+searchInput.value.trim()+'”筛选文章' : '已显示全部文章');
+    document.getElementById('insights').scrollIntoView({behavior:'smooth'});
+  });
+  searchInput.addEventListener('input', function(){ runSearch(searchInput.value); });
+
+  /* tag filter */
+  $$('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      $$('.chip').forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var tag = chip.getAttribute('data-tag');
+      var shown = 0;
+      posts.forEach(function(p){
+        var match = tag === 'all' || p.getAttribute('data-tag') === tag;
+        p.style.display = match ? '' : 'none';
+        if(match) shown++;
+      });
+      emptyState.hidden = shown !== 0;
+      searchInput.value = '';
+    });
+  });
+
+  /* like / save */
+  $$('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var num = $('b', btn);
+      var cur = parseInt(num.textContent, 10) || 0;
+      var liked = btn.getAttribute('aria-pressed') === 'true';
+      if(liked){
+        num.textContent = cur - 1;
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('liked');
+        btn.firstChild.nodeValue = '👍 赞 ';
+        toast('已取消点赞');
+      }else{
+        num.textContent = cur + 1;
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('liked');
+        btn.firstChild.nodeValue = '👍 已赞 ';
+        toast('感谢你的点赞');
+      }
+    });
+  });
+  $$('.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', saved ? 'false' : 'true');
+      btn.classList.toggle('saved', !saved);
+      btn.textContent = saved ? '☆ 收藏' : '★ 已收藏';
+      toast(saved ? '已取消收藏' : '已加入收藏');
+    });
+  });
+
+  /* share modal */
+  var shareModal = $('#shareModal'), shareUrl = $('#shareUrl');
+  function openShare(){
+    shareUrl.value = location.href.split('#')[0];
+    shareModal.classList.add('show');
+    shareModal.setAttribute('aria-hidden','false');
+    setTimeout(function(){ shareUrl.select(); }, 100);
+  }
+  function closeShare(){
+    shareModal.classList.remove('show');
+    shareModal.setAttribute('aria-hidden','true');
+  }
+  $('#shareLink').addEventListener('click', function(e){ e.preventDefault(); openShare(); });
+  $('#closeShare').addEventListener('click', closeShare);
+  shareModal.addEventListener('click', function(e){ if(e.target === shareModal) closeShare(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeShare(); });
+  $('#copyLink').addEventListener('click', function(){
+    var done = function(){ toast('链接已复制'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(shareUrl.value).then(done).catch(function(){
+        shareUrl.select(); document.execCommand('copy'); done();
+      });
+    }else{
+      shareUrl.select(); document.execCommand('copy'); done();
+    }
+  });
+
+  /* CTA form */
+  var ctaForm = $('#ctaForm'), formNote = $('#formNote'), emailInput = $('#emailInput');
+  ctaForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = emailInput.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      formNote.textContent = '邮箱格式似乎不正确，请重新填写。';
+      formNote.style.color = '#c8424a';
+      return;
+    }
+    formNote.textContent = '已提交，能力清单将发送至 ' + v;
+    formNote.style.color = '#2f7d5b';
+    emailInput.value = '';
+  });
+
+  /* back to top */
+  var toTop = $('#toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+            </html>
